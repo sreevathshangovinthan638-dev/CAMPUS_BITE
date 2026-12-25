@@ -2,7 +2,7 @@ from .base import *
 from .models import *
 from django.utils import timezone as tz
 from django.http import HttpResponse
-from datetime import datetime
+from datetime import datetime, timedelta
 from django.db.models import Count, Sum, Q
 from django.shortcuts import get_object_or_404 as get
 import os
@@ -214,6 +214,15 @@ def workspace(u, role, d, a):
         for f, v in zip(foods, (m[:-1] @ m[-1].T).toarray()):
             f["match"] = float(v[0])
         foods.sort(key=lambda f: -f["match"])
+    # Keep the public demo usable across long-running container sessions.
+    if settings.CAMPUS and os.getenv("CLOUD_DEMO") == "1":
+        hour = now.replace(minute=0, second=0, microsecond=0)
+        end = hour + timedelta(hours=8)
+        if not Slot.objects.filter(start=end).exists():
+            Slot.objects.bulk_create(
+                [Slot(start=hour + timedelta(hours=i)) for i in range(1, 9)],
+                ignore_conflicts=True,
+            )
     slots = [
         dict(id=s.pk, label=str(tz.localtime(s.start))[:16], free=room(s))
         for s in Slot.objects.filter(start__gt=now).order_by("start")[:50]

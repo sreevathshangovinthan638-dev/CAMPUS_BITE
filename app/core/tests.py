@@ -80,3 +80,15 @@ class Flow(APITestCase):
         self.assertEqual(
             post("rate", id=o.pk, comment="Fast", stars=5).status_code, 200
         )
+
+
+class DemoSlots(APITestCase):
+    def test_refresh_expired_slots_without_duplicates(self):
+        from unittest.mock import patch
+
+        self.client.force_authenticate(User.objects.create_user("demo"))
+        Slot.objects.create(start=timezone.now() - timedelta(hours=1))
+        with patch.dict("os.environ", CLOUD_DEMO="1"):
+            for _ in range(2):
+                self.assertEqual(len(self.client.get("/api/work").data["slots"]), 8)
+        self.assertEqual(Slot.objects.count(), 9)
