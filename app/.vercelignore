@@ -1,0 +1,6 @@
+core/
+server/
+.private*
+*.sqlite3*
+.env*
+*.py

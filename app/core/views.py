@@ -6,6 +6,14 @@ from datetime import datetime
 from django.db.models import Count, Sum, Q
 from django.shortcuts import get_object_or_404 as get
 import os
+from django.core.signing import Signer
+from secrets import compare_digest
+
+
+def pickup_code(order):
+    return Signer(salt="campus.collection").signature(
+        f"{order.pk}:{order.owner_id}:{order.created_at.isoformat()}"
+    )[:12]
 
 
 @dispatch
@@ -98,6 +106,14 @@ def workspace(u, role, d, a):
                 raise PermissionDenied()
             require(o.payment_method == "cash" or o.paid, "Verify payment first")
             require(o.status in ["pending", "preparing"])
+            if o.status == "preparing":
+                code = d.get("code", "")
+                require(
+                    isinstance(code, str)
+                    and code.isascii()
+                    and compare_digest(code, pickup_code(o)),
+                    "Invalid pickup code",
+                )
             o.status = {"pending": "preparing", "preparing": "completed"}[o.status]
             if o.status == "completed":
                 o.paid = True
@@ -257,6 +273,11 @@ def workspace(u, role, d, a):
                 name=o.customer_name,
                 total=o.total_amount,
                 status=o.status,
+                code=(
+                    pickup_code(o)
+                    if o.owner_id == u.pk and o.status in ("pending", "preparing")
+                    else ""
+                ),
                 verify=bool(o.session and not o.paid),
                 lines=", ".join(f"{l.quantity} × {l.food_name}" for l in o.items.all()),
                 pickup=str(tz.localtime(o.slot.start))[:16] if o.slot else "",

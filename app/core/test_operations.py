@@ -35,9 +35,15 @@ class Operations(APITestCase):
         r = self.post("order", slot=slot.pk if slot else None, cart={str(f.pk): 2})
         self.assertGreater(r.data["foods"][0]["match"], 0)
         self.assertEqual(r.data["customers"], [])
+        code = r.data["orders"][0]["code"]
+        self.assertTrue(code)
         self.client.force_authenticate(self.admin)
-        for _ in range(2):
-            r = self.post("status", id=Order.objects.get().pk)
+        pk = Order.objects.get().pk
+        result = self.post("status", id=pk)
+        self.assertEqual(result.data["orders"][0]["code"], "")
+        self.assertEqual(self.post("status", id=pk, code="wrong").status_code, 400)
+        r = self.post("status", id=pk, code=code)
+        self.assertEqual(self.post("status", id=pk, code=code).status_code, 400)
         self.assertEqual(r.data["sales"]["amount"], 60)
         self.assertEqual(r.data["popular"][0]["units"], 2)
         self.assertEqual(r.data["customers"][0]["purchases"], 1)

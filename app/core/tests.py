@@ -70,8 +70,10 @@ class Flow(APITestCase):
                     post("book", when=when, guests=3, phone="123").status_code, status
                 )
         self.client.force_authenticate(staff)
+        from .views import pickup_code
+
         for state in ["preparing", "completed"]:
-            post("status", id=o.pk)
+            post("status", id=o.pk, code=pickup_code(o))
             o.refresh_from_db()
             self.assertEqual(o.status, state)
         self.client.force_authenticate(u)

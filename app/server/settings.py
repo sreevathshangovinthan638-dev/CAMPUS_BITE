@@ -22,7 +22,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SECURITY WARNING: keep the secret key used in production secret!
 import os
 
-SECRET_KEY = os.getenv("SECRET_KEY") or (BASE_DIR / ".privatekey").read_text()
+SECRET_KEY = (
+    os.getenv("DJANGO_SECRET_KEY")
+    or os.getenv("SECRET_KEY")
+    or (BASE_DIR / ".privatekey").read_text()
+)
 DEBUG = False
 ALLOWED_HOSTS = ["localhost", "127.0.0.1", "testserver"]
 INSTALLED_APPS = [
@@ -102,3 +106,35 @@ if os.getenv("PGPASSWORD") or (BASE_DIR / ".privatepg").exists():
         PASSWORD=os.getenv("PGPASSWORD")
         or (BASE_DIR / ".privatepg").read_text().strip(),
     )
+
+if os.getenv("CLOUD_DEMO") == "1":
+    import dj_database_url
+    from django.core.exceptions import ImproperlyConfigured
+
+    if not os.getenv("DJANGO_SECRET_KEY") or not os.getenv(
+        "DATABASE_URL", ""
+    ).startswith(("postgresql://", "postgres://")):
+        raise ImproperlyConfigured(
+            "A private signing key and PostgreSQL URL are required"
+        )
+    DATABASES["default"] = dj_database_url.config(ssl_require=True, conn_max_age=0)
+    ALLOWED_HOSTS = [os.environ["RENDER_EXTERNAL_HOSTNAME"]]
+    CORS_ALLOWED_ORIGINS = [os.environ["FRONTEND_ORIGIN"]]
+    if not CORS_ALLOWED_ORIGINS[0].startswith("https://"):
+        raise ImproperlyConfigured("HTTPS required")
+    CSRF_TRUSTED_ORIGINS = CORS_ALLOWED_ORIGINS
+    INSTALLED_APPS += ["corsheaders"]
+    MIDDLEWARE[1:1] = [
+        "whitenoise.middleware.WhiteNoiseMiddleware",
+        "corsheaders.middleware.CorsMiddleware",
+    ]
+    CORS_URLS_REGEX = r"^/api/.*$"
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = SECURE_SSL_REDIRECT = True
+    SECURE_HSTS_SECONDS = 3600
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = SECURE_HSTS_PRELOAD = True
+    SECURE_REDIRECT_EXEMPT = [r"^healthz$"]
+    REST_FRAMEWORK["DEFAULT_THROTTLE_CLASSES"].append(
+        "rest_framework.throttling.UserRateThrottle"
+    )
+    REST_FRAMEWORK["DEFAULT_THROTTLE_RATES"]["user"] = "60/minute"

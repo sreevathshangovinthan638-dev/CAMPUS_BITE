@@ -1,0 +1,8 @@
+*
+!requirements.txt
+!manage.py
+!seed.py
+!core/
+!server/
+!start.sh
+**/__pycache__

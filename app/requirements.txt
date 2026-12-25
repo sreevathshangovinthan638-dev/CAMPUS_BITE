@@ -7,3 +7,7 @@ reportlab
 stripe
 scikit-learn
 requests
+whitenoise
+gunicorn
+dj-database-url
+django-cors-headers
