@@ -1,0 +1,122 @@
+@import "tailwindcss";
+body {
+  background: #f6f5ed;
+  color: #143e37;
+  font: 16px/1.55 system-ui;
+  max-width: 1180px;
+  margin: auto;
+  padding: 0 4% 64px;
+}
+header,
+.row,
+form {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+header {
+  justify-content: space-between;
+  padding: 23px 0;
+  border-bottom: 1px solid #bbb;
+}
+strong {
+  font: bold 26px Georgia;
+}
+h1 {
+  font: clamp(38px, 6vw, 72px)/1 Georgia;
+  letter-spacing: -0.04em;
+  margin: 24px 0;
+}
+h2 {
+  font: bold 25px Georgia;
+  margin: 18px 0;
+}
+small {
+  letter-spacing: 0.13em;
+  font-weight: 700;
+  color: #a14723;
+  text-transform: uppercase;
+}
+button,
+input,
+select,
+textarea {
+  border-radius: 10px;
+  padding: 10px 15px;
+  max-width: 100%;
+}
+button {
+  background: #135449;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  margin: 4px 0;
+}
+button:hover {
+  background: #a14723;
+}
+.quiet {
+  background: transparent;
+  color: #135449;
+}
+.quiet:hover {
+  color: white;
+}
+input,
+select,
+textarea {
+  background: white;
+  border: 1px solid #c8d1ce;
+  min-width: 0;
+}
+article,
+.gate,
+aside {
+  padding: 22px;
+  background: white;
+  border: 1px solid #dedfd6;
+  border-radius: 18px;
+  overflow-wrap: anywhere;
+}
+aside {
+  background: #ffe1bd;
+  margin: 12px 0;
+}
+.gate {
+  max-width: 520px;
+  margin: 9vh auto;
+  padding: 6%;
+}
+.gate input,
+.gate form button,
+textarea {
+  width: 100%;
+}
+.gridbox {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+p {
+  white-space: pre-wrap;
+  margin: 8px 0;
+}
+section {
+  margin: 20px 0;
+}
+.banner {
+  background: #123f39;
+  color: white;
+  padding: 24px;
+  border-radius: 18px;
+  margin: 20px 0;
+}
+.banner small {
+  color: #ffc78e;
+}
+svg {
+  background: white;
+  padding: 6px;
+}
