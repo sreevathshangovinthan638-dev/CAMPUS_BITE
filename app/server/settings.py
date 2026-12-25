@@ -119,7 +119,7 @@ if os.getenv("CLOUD_DEMO") == "1":
         )
     DATABASES["default"] = dj_database_url.config(ssl_require=True, conn_max_age=0)
     ALLOWED_HOSTS = [os.environ["RENDER_EXTERNAL_HOSTNAME"]]
-    CORS_ALLOWED_ORIGINS = [os.environ["FRONTEND_ORIGIN"]]
+    CORS_ALLOWED_ORIGINS = [os.environ["FRONTEND_ORIGIN"], "https://sreevathshangovinthan638-dev.github.io"]
     if not CORS_ALLOWED_ORIGINS[0].startswith("https://"):
         raise ImproperlyConfigured("HTTPS required")
     CSRF_TRUSTED_ORIGINS = CORS_ALLOWED_ORIGINS
