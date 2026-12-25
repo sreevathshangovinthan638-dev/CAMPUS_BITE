@@ -221,6 +221,55 @@ function Panel({ x, send, msg }) {
           <h2>
             ₹{x.sales.amount || 0} · {x.sales.count} completed
           </h2>
+          <details>
+            <summary>
+              Customer activity · {x.customers.length} accounts shown
+            </summary>
+            {x.customers.map((c) => (
+              <p key={c.username}>
+                {c.username} · {c.purchases} orders ·{" "}
+                {c.is_active ? "Active" : "Inactive"}
+              </p>
+            ))}
+          </details>
+          <details>
+            <summary>Top dishes by completed units</summary>
+            {x.popular.map((d) => (
+              <p key={d.food_name}>
+                {d.food_name} · {d.units}
+              </p>
+            ))}
+          </details>
+          {campus && (
+            <details>
+              <summary>Manage pickup slots · IST</summary>
+              {x.windows.map((w) => (
+                <p key={w.start}>
+                  {new Date(w.start).toLocaleString("en-IN", {
+                    timeZone: "Asia/Kolkata",
+                  })}{" "}
+                  · {w.taken}/{w.capacity} reserved
+                </p>
+              ))}
+              <Form label="Save capacity" submit={(d) => send("slot", d)}>
+                {field("start", "Pickup time", "datetime-local")}
+                {field("capacity", "Capacity", "number")}
+              </Form>
+            </details>
+          )}
+          <details>
+            <summary>Rename category</summary>
+            <Form label="Rename" submit={(d) => send("category", d)}>
+              <select name="id">
+                {x.categories.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+              {field("name", "New category")}
+            </Form>
+          </details>
           <Form label="Save by name" submit={(d) => send("food", d)}>
             {field("name", "Dish")}
             {field("category", "Category")}

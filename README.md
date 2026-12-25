@@ -110,3 +110,7 @@ Install dependencies from the lockfile and generate `dist` during deployment. Ge
 - [Local review notes](CampusBite_PSGCAS/LOCAL_REVIEW.md): implementation notes and manual checks.
 
 This repository includes a personal UPI payment image supplied by the project owner. Payment verification, genuine server authentication, authorization and shared order persistence are required before taking real campus orders.
+
+## Follow-up verification
+
+Staff can set pickup capacities in IST, rename categories and review sales and customers. Occupied slots cannot shrink below reservations. Edge registered a faculty account, searched and filtered food, added dishes with simulated Tamil and English recognition results and downloaded a PDF bill. The microphone was not exercised. The reconcile management command also handles expired Stripe test sessions.

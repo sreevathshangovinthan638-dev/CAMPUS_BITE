@@ -6,7 +6,7 @@ Recovered the original CAMPUS_BITE repository. The independent authenticated app
 
 ## Evidence
 
-4 automated test methods passed locally. PostgreSQL 18 and Vite production build passed. [Browser capture](app/preview.png).
+6 automated test methods passed locally. PostgreSQL 18 and Vite production build passed. [Browser capture](app/preview.png).
 
 Role restrictions, capacity reservation and verified priority, billing, staff progression, order ownership and mocked checkout. Edge selected a pickup slot and placed an order.
 
@@ -17,3 +17,7 @@ Physical Tamil and English speech recognition, queue-time field measurements, le
 ## Resume description
 
 Implemented capacity-aware campus preordering with authenticated roles, verified faculty priority and digital billing in the original CampusBite repository.
+
+## Follow-up verification
+
+Staff can set pickup capacities in IST, rename categories and review sales and customers. Occupied slots cannot shrink below reservations. Edge registered a faculty account, searched and filtered food, added dishes with simulated Tamil and English recognition results and downloaded a PDF bill. The microphone was not exercised. The reconcile management command also handles expired Stripe test sessions.

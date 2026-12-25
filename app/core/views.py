@@ -3,7 +3,7 @@ from .models import *
 from django.utils import timezone as tz
 from django.http import HttpResponse
 from datetime import datetime
-from django.db.models import Count, Sum
+from django.db.models import Count, Sum, Q
 from django.shortcuts import get_object_or_404 as get
 import os
 
@@ -146,6 +146,28 @@ def workspace(u, role, d, a):
             time=t.time(),
             guests=d["guests"],
         )
+    elif a == "slot" and settings.CAMPUS:
+        if not staff:
+            raise PermissionDenied()
+        start = tz.make_aware(datetime.fromisoformat(d["start"]))
+        capacity = int(d["capacity"])
+        require(start > now and 0 <= capacity <= 500)
+        slot, _ = Slot.objects.select_for_update().get_or_create(start=start)
+        require(
+            slot.order_set.exclude(status="cancelled").count() <= capacity,
+            "Existing orders exceed capacity",
+        )
+        slot.capacity = capacity
+        slot.save()
+    elif a == "category":
+        if not staff:
+            raise PermissionDenied()
+        old = get(Category.objects.select_for_update(), pk=d["id"])
+        name = d["name"].strip()
+        require(0 < len(name) <= 100)
+        Food.objects.filter(category=old.name).update(category=name)
+        old.name = name
+        old.save()
     elif a == "food":
         if not staff:
             raise PermissionDenied()
@@ -182,6 +204,44 @@ def workspace(u, role, d, a):
         if room(s) > 0
     ]
     return dict(
+        categories=list(Category.objects.values()) if staff else [],
+        customers=(
+            list(
+                User.objects.filter(is_staff=False)
+                .values("username", "is_active")
+                .annotate(purchases=Count("order"))
+                .order_by("-purchases")[:100]
+            )
+            if staff
+            else []
+        ),
+        popular=(
+            list(
+                OrderItem.objects.filter(order__status="completed")
+                .values("food_name")
+                .annotate(units=Sum("quantity"))
+                .order_by("-units")[:10]
+            )
+            if staff
+            else []
+        ),
+        windows=(
+            list(
+                Slot.objects.filter(start__gt=now)
+                .annotate(
+                    taken=Count(
+                        "order",
+                        filter=Q(
+                            order__status__in=["pending", "preparing", "completed"]
+                        ),
+                    )
+                )
+                .values("start", "capacity", "taken")
+                .order_by("start")[:50]
+            )
+            if staff and settings.CAMPUS
+            else []
+        ),
         foods=foods,
         slots=sorted(slots, key=lambda s: -s["free"]),
         faculty=faculty,
