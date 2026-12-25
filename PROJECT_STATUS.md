@@ -1,12 +1,14 @@
-# CampusBite · PSGCAS · local validation
+# CampusBite · PSGCAS · verification
 
-**In progress.** [GitHub](https://github.com/sreevathshangovinthan638-dev/CAMPUS_BITE) · Local execution only · Hosted deployment pending.
+[Live demo](https://sv638-campus.vercel.app) · [GitHub](https://github.com/sreevathshangovinthan638-dev/CAMPUS_BITE) · Verified on 25 December 2026 at 390 px. Use fictional data only. Allow time for a cold start.
+
+Faculty signup, simulated Tamil and English speech, slot selection, order and PDF bill. JWT login, anonymous rejection and CORS passed. [Hosting guide](DEPLOYMENT.md)
 
 Recovered the original CAMPUS_BITE repository. The independent authenticated app is under app. CampusBite_PSGCAS retains the legacy UI, kitchen and UPI simulation. Never expose its demo role headers to real users.
 
 ## Evidence
 
-6 automated test methods passed locally. PostgreSQL 18 and Vite production build passed. [Browser capture](app/preview.png).
+7 automated test methods passed locally. PostgreSQL 18 and Vite production build passed. [Browser capture](app/preview.png).
 
 Role restrictions, capacity reservation and verified priority, billing, staff progression, order ownership and mocked checkout. Edge selected a pickup slot and placed an order.
 
@@ -22,6 +24,3 @@ Implemented capacity-aware campus preordering with authenticated roles, verified
 
 Staff can set pickup capacities in IST, rename categories and review sales and customers. Occupied slots cannot shrink below reservations. Edge registered a faculty account, searched and filtered food, added dishes with simulated Tamil and English recognition results and downloaded a PDF bill. The microphone was not exercised. The reconcile management command also handles expired Stripe test sessions.
 
-## Deployment preparation
-
-[Hosting guide](DEPLOYMENT.md) · Local 390 px browser workflow passed. Cloud verification is tracked separately.

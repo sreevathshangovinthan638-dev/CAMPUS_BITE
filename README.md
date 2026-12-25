@@ -1,5 +1,7 @@
 # CampusBite · PSGCAS
 
+[Live demo](https://sv638-campus.vercel.app) · [GitHub](https://github.com/sreevathshangovinthan638-dev/CAMPUS_BITE) · Verified on 25 December 2026 at 390 px. Use fictional data only. Allow time for a cold start. [Verification](PROJECT_STATUS.md)
+
 Choose a pickup window, order food and follow its progress with ten-second polling.
 
 ![Verified local screen](app/preview.png)
